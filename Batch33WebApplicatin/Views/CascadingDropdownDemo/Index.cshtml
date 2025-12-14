@@ -1,0 +1,185 @@
+﻿@model Batch33WebApplicatin.ViewModels.CascadingDropDown
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+<h4>EmployeeMaster</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+
+            <div class="form-group">
+                <label asp-for="CountryId" class="control-label"></label>
+                <select asp-for="CountryId" class="form-control">
+                    <option value="">--Select Country---</option>
+                    @foreach (var item in ViewBag.Countries)
+                    {
+                        <option value="@item.CountryId">@item.CountryName</option>
+                    }
+                </select>
+                <span asp-validation-for="CountryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StateId" class="control-label"></label>
+                <select asp-for="StateId" name="StateId" class="form-control" disabled>
+                    <option value="">-- Select State --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CityId" class="control-label"></label>
+                <select asp-for="CityId" name="CityId" class="form-control" disabled>
+                    <option value="">-- Select City --</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+
+            @*  <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div> *@
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+
+    <script>
+
+          $(document).ready(function () {
+            $('#CountryId').on('change', function () {
+                const countryId = $('#CountryId').val();
+
+                // Clear State and City dropdowns initially
+                $('#StateId').empty().append('<option value="">-- Select State --</option>').prop('disabled', true);
+                $('#CityId').empty().append('<option value="">-- Select City --</option>').prop('disabled', true);
+
+                if (!countryId) return; // Exit if no country selected
+
+                $.ajax({
+                    url: '/CascadingDropdownDemo/GetStates',
+                    type: 'GET',
+                    data: { countryId: countryId },
+                    success: function (stateList) {
+                        if (stateList && stateList.length > 0) {
+                            $('#StateId').prop('disabled', false);
+
+                            $.each(stateList, function (i, stateList) {
+                                $('#StateId').append(
+                                    $('<option></option>').val(stateList.id).text(stateList.name)
+                                );
+                            });
+                        } else {
+                            // No states found — keep State and City dropdowns cleared and disabled
+                            $('#StateId').empty().append('<option value="">-- Select State --</option>').prop('disabled', true);
+                            $('#CityId').empty().append('<option value="">-- Select City --</option>').prop('disabled', true);
+                        }
+                    },
+                    error: function (ex) {
+                        alert('Error fetching states: ' + ex);
+                        $('#StateId').empty().append('<option value="">-- Select State --</option>').prop('disabled', true);
+                        $('#CityId').empty().append('<option value="">-- Select City --</option>').prop('disabled', true);
+                    }
+                });
+            });
+
+            $('#StateId').on('change', function () {
+                const stateId = $('#StateId').val();
+
+                // Clear State and City dropdowns initially
+                $('#CityId').empty().append('<option value="">-- Select City --</option>').prop('disabled', true);
+
+                if (!stateId) return; // Exit if no state selected
+
+                $.ajax({
+                    url: '/CascadingDropdownDemo/GetCities',
+                    type: 'GET',
+                    data: { stateId: stateId },
+                    success: function (cityList) {
+                        if (cityList && cityList.length > 0) {
+                            $('#CityId').prop('disabled', false);
+                            $.each(cityList, function (i, cityList) {
+                                $('#CityId').append(
+                                    $('<option></option>').val(cityList.id).text(cityList.name)
+                                );
+                            });
+                        } else {
+                            // No states found — keep State and City dropdowns cleared and disabled
+                            $('#CityId').empty().append('<option value="">-- Select City --</option>').prop('disabled', true);
+                        }
+                    },
+                    error: function (ex) {
+                        alert('Error fetching states: ' + ex);
+                        //$('#StateId').empty().append('<option value="">-- Select State --</option>').prop('disabled', true);
+                        $('#CityId').empty().append('<option value="">-- Select City --</option>').prop('disabled', true);
+                    }
+                });
+            });
+
+        });
+
+        ///////////////   Working fine //////////////////////////////
+        // $(document).ready(function () {
+        //     $('#CountryId').on('change', function () {
+        //          //$("#StateId").empty().prop("disabled", true); // Optional: disable while loading
+
+        //         $.ajax({
+        //             url: '/CascadingDropdownDemo/GetStates',
+        //             type: 'GET',
+        //             data: { countryId: $('#CountryId').val() },
+        //             success: function (stateList) {
+        //                 // Insert default option at index 0
+        //                 //$("#StateId").append('<option value="">-- Select State --</option>');
+
+        //                 $.each(stateList, function (i, stateList) {
+        //                     $("#StateId").append($('<option></option>').val(stateList.id).text(stateList.name));
+        //                 });
+
+        //                 $("#StateId").prop("disabled", false); // Enable after loading
+        //             },
+        //             error: function (ex) {
+        //                 alert('Failed to retrieve States: ' + ex);
+        //                 $("#StateId").prop("disabled", false); // Still enable to allow retry
+        //             }
+        //         });
+        //     });
+
+        //      $('#StateId').on('change', function () {
+        //          //$("#CityId").empty().prop("disabled", true); // Optional: disable while loading
+
+        //         $.ajax({
+        //             url: '/CascadingDropdownDemo/GetCities',
+        //             type: 'GET',
+        //             data: { stateId: $('#StateId').val() },
+        //             success: function (cityList) {
+        //                 // Insert default option at index 0
+        //                 //$("#CityId").append('<option value="">-- Select City --</option>');
+
+        //                 $.each(cityList, function (i, cityList) {
+        //                     $("#CityId").append($('<option></option>').val(cityList.id).text(cityList.name));
+        //                 });
+
+        //                 $("#CityId").prop("disabled", false); // Enable after loading
+        //             },
+        //             error: function (ex) {
+        //                 alert('Failed to retrieve Cities: ' + ex);
+        //                 $("#CityId").prop("disabled", false); // Still enable to allow retry
+        //             }
+        //         });
+        //     });
+
+        // });
+
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

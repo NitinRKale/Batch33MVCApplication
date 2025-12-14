@@ -1,0 +1,116 @@
+﻿@model IEnumerable<Batch33WebApplicatin.Models.EmployeeMaster>
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<br />
+<br />
+
+<div class="card card-success">
+    <div class="card-header">
+        <h3 class="card-title">List Employee</h3>
+
+        <div class="card-tools">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body">
+
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Create New</a>
+        </p>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LastName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmailId)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmpStatus)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.BirthDate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.HireDate)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmpSalary)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Department)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Designation)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FirstName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LastName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EmailId)
+                        </td>
+
+                        @if (@item.EmpStatus == true)
+                        {
+                            <td> Active</td>
+                        }
+                        else
+                        {
+                            <td> In-Active</td>
+                        }
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BirthDate)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.HireDate)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EmpSalary)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Department.DepartmentName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Designation.DesignationName)
+                        </td>
+                        <td>
+                            <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.EmployeeId">Edit</a> |
+                            <a class="btn btn-info" asp-action="Details" asp-route-id="@item.EmployeeId">Details</a> |
+                            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.EmployeeId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

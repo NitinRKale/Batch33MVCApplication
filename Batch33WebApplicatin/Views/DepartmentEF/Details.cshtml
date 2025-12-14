@@ -1,0 +1,38 @@
+﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@model Batch33WebApplicatin.Models.DepartmentMaster
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+
+<div>
+    <h4> Details Department Master</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DepartmentName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DepartmentName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IsDeleted)
+        </dt>
+        <dd class = "col-sm-10">
+            @if(Model.IsDeleted == true)
+            {
+                <span>Yes</span>
+            }
+            else
+            {
+                <span>No</span>
+            }
+            
+        </dd>
+    </dl>
+</div>
+<div>
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.DepartmentId">Edit</a> |
+    <a class="btn btn-info" asp-action="Index">Back to List</a>
+</div>

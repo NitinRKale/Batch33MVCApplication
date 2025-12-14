@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<h2>@ViewData["Title"]</h2>
+
+<section>
+    <hr/>
+
+    <p><strong>ViewBag:</strong> @ViewBag.ViewBagMsg</p>
+
+    <p><strong>ViewData:</strong> @ViewData["ViewDataMsg"]</p>
+
+    <hr />
+
+
+    <div class="form-group">
+        <a asp-controller="StateManagement" asp-action="SetTempDataMessage" class="btn btn-success">Set TempData</a>
+        <a asp-controller="StateManagement" asp-action="PeekMessage" class="btn btn-success">Peek TempData</a>
+        <a asp-controller="StateManagement" asp-action="ReadMessage" class="btn btn-success">Read TempData</a>
+    </div>
+</section>
+

@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@{
+    ViewData["Title"] = "Home - State Management (simple)";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<section>
+    <p><strong>ViewBag:</strong> @ViewBag.Message</p>
+
+    <p><strong>ViewData:</strong> @ViewData["Greeting"]</p>
+
+    <p>
+        @* TempData Implementation1 *@
+        @{
+            if (TempData.ContainsKey("UserName"))
+            {
+                <text><strong>TempData:</strong> @TempData["UserName"]</text>
+            }
+            else
+            {
+                <text><strong>TempData:</strong> (no message)</text>
+            }
+        }
+    </p>
+
+    <hr />
+
+@*     <form method="post" asp-action="Create" asp-controller="Home">
+        <input name="firstName" placeholder="First name" value="New" />
+        <input name="lastName" placeholder="Last name" value="Employee" />
+        <button type="submit">Create (sets TempData and redirects)</button>
+    </form> *@
+</section>

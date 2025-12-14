@@ -1,0 +1,6 @@
+@Batch33WebAPI_HostAddress = http://localhost:5182
+
+GET {{Batch33WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

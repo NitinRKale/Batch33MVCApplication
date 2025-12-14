@@ -1,0 +1,304 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+
+<p class="container">
+    <h2>Employees Record</h2>
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal" onclick="clearTextBox();">
+        Add New Employee
+    </button><br /><br />
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>EmailId</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Qualification</th>
+                <th>BirthDate</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tbody">
+            <!-- Employee records will be populated here -->
+        </tbody>
+    </table>
+</p>
+
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabelAddEmployee" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabelAddEmployee">Add Employee</h4>
+                <h4 class="modal-title" style="display:none;" id="myModalLabelUpdateEmployee">Update Employee</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input type="hidden" id="EmployeeId" name="EmployeeId" />
+                    <div class="form-group">
+                        <label for="Name">First Name</label>
+                        <input type="text" class="form-control" id="FirstName" placeholder="FirstName" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Last Name</label>
+                        <input type="text" class="form-control" id="LastName" placeholder="LastName" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">EmailId</label>
+                        <input type="text" class="form-control" id="EmailId" placeholder="EmailId" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Address</label>
+                        <input type="text" class="form-control" id="EmpAddress" placeholder="EmpAddress" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">City</label>
+                        <input type="text" class="form-control" id="EmpCity" placeholder="EmpCity" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Status</label>
+                        <input type="text" class="form-control" id="EmpStatus" placeholder="EmpStatus" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Qualification</label>
+                        <input type="text" class="form-control" id="EmpQualification" placeholder="EmpQualification" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">BirthDate</label>
+                        <input type="text" class="form-control" id="BirthDate" placeholder="BirthDate" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Grade</label>
+                        <input type="text" class="form-control" id="EmpGrade" placeholder="EmpGrade" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Salary</label>
+                        <input type="text" class="form-control" id="EmpSalary" placeholder="EmpSalary" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Department</label>
+                        <input type="text" class="form-control" id="DepartmentId" placeholder="DepartmentId" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Name">Designation</label>
+                        <input type="text" class="form-control" id="DesignationId" placeholder="DesignationId" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnAdd" onclick="return Add();">Add Employee</button>
+                <button type="button" class="btn btn-primary" id="btnUpdate" style="display:none;" onclick="return Update();">Update</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                Are you sure you want to delete the following Employee?
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="HiddenEmployeeId" name="HiddenEmployeeId" />
+                <label id="labelToUpdateName" style="display: block; text-align: center;"></label><br />
+                <label id="labelToUpdateDepartment" style="display: block; text-align: center;"></label><br />
+                <label id="labelToUpdateSalary" style="display: block; text-align: center;"></label><br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="btnDelete" onclick="return Delete();">Delete</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script type="text/javascript">
+        // Load Data in Table when document is ready
+        $(document).ready(function () {
+            loadData();
+        });
+
+        // Load Data function
+        function loadData() {
+        $.ajax({
+        url: '/EmployeeModal/GetAllEmployees',
+        type: 'GET',
+        success: function (result) 
+        {
+        var html = '';
+        $.each(result.data, function (key, item) {
+        html += '<tr>';
+        // html += '<td>' + item.EmployeeId + '</td>';
+        html += '<td>' + item.FirstName + '</td>';
+        html += '<td>' + item.LastName + '</td>';
+        html += '<td>' + item.EmailId + '</td>';
+        html += '<td>' + item.EmpAddress + '</td>';
+        html += '<td>' + item.EmpCity + '</td>';
+        html += '<td>' + item.EmpStatus + '</td>';
+
+        html += '<td>' + item.EmpQualification + '</td>';
+        html += '<td>' + item.BirthDate + '</td>';
+        // html += '<td>' + item.HireDate + '</td>';
+        // html += '<td>' + item.EmpGrade + '</td>';
+        // html += '<td>' + item.EmpSalary + '</td>';
+        html += '<td>' + item.Department + '</td>';
+        html += '<td>' + item.Designation + '</td>';
+        html += '<td><a href="#" class="btn btn-primary" onclick="return getbyID(' + item.Id + ')">Edit</a>  <a href="#" class="btn btn-danger" onclick="ConfirmDelete(' + item.Id + ')">Delete</a></td>';
+        html += '</tr>';
+        });
+        $('.tbody').html(html);
+        },
+        error: function (errormessage) {
+            alert(errormessage.responseText);
+            }
+        });
+        }
+
+
+        // Add Employee Data Function
+        function Add() {
+        var employee = {
+        EmployeeID: $('#Id').val(),
+        Name: $('#Name').val(),
+        Salary: $('#Salary').val(),
+        Department: $('#Department').val()
+        };
+        $.ajax({
+        url: '@Url.Action("AddEmployee", "Employee")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(employee),
+        success: function (result) {
+        loadData();
+        $('#myModal').modal('hide');
+        },
+        error: function (errormessage) {
+        alert(errormessage.responseText);
+        }
+        });
+        }
+
+
+        // Function for getting the Data Based upon Employee ID
+        function getbyID(EmpID) {
+        $('#Name').css('border-color', 'lightgrey');
+        $('#Salary').css('border-color', 'lightgrey');
+        $('#Department').css('border-color', 'lightgrey');
+        $.ajax({
+        url: "/EmployeeModal/GetEmployeeById/" + EmpID,
+        type: "GET",
+        contentType: 'application/json',
+        success: function (result) {
+        $('#Id').val(result.data.Id);
+        $('#Name').val(result.data.Name);
+        $('#Salary').val(result.data.Salary);
+        $('#Department').val(result.data.Department);
+        $('#myModal').modal('show');
+        $('#btnUpdate').show();
+        $('#btnAdd').hide();
+        $('#myModalLabelAddEmployee').hide();
+        $('#myModalLabelUpdateEmployee').show();
+        },
+        error: function (errormessage) {
+        alert(errormessage.responseText);
+        }
+        });
+        return false;
+        }
+
+
+        // Function for updating employee's record
+        function Update() {
+        var employee = {
+        Id: $('#Id').val(),
+        Name: $('#Name').val(),
+        Salary: $('#Salary').val(),
+        Department: $('#Department').val(),
+        };
+        $.ajax({
+        url: '@Url.Action("UpdateEmployee", "Employee")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(employee),
+        success: function (result) {
+        loadData();
+        $('#myModal').modal('hide');
+        $('#Id').val("");
+        $('#Name').val("");
+        $('#Salary').val("");
+        $('#Department').val("");
+        },
+        error: function (errormessage) {
+        alert(errormessage.responseText);
+        }
+        });
+        }
+
+
+        // Function for showing the Popup before deletion
+        function ConfirmDelete(EmpID) {
+        $.ajax({
+        url: "/Employee/GetById/" + EmpID,
+        type: "GET",
+        contentType: 'application/json',
+        success: function (result) {
+        $("#labelToUpdateName").html("<b>Name: </b>" + result.data.Name);
+        $("#labelToUpdateDepartment").html("<b>Department: </b>" + result.data.Department);
+        $("#labelToUpdateSalary").html("<b>Salary: </b>" + result.data.Salary);
+        $('#HiddenEmployeeId').val(EmpID);
+        $('#deleteConfirmationModal').modal('show');
+        },
+        error: function (errormessage) {
+        alert(errormessage.responseText);
+        }
+        });
+        }
+        // Function for deleting the Employee
+        function Delete() {
+        var ID = $('#HiddenEmployeeId').val();
+        $.ajax({
+        url: "/Employee/DeleteEmployee/" + ID,
+        type: 'POST',
+        contentType: 'application/json',
+        success: function (result) {
+        loadData();
+        $('#deleteConfirmationModal').modal('hide');
+        },
+        error: function (errormessage) {
+        alert(errormessage.responseText);
+        }
+        });
+        }
+
+
+        // Function for clearing the textboxes
+        function clearTextBox() {
+        //$('#Id').val("");
+        $('#FirstName').val("");
+        $('#LastName').val("");
+        //$('#Department').val("");
+        $('#btnUpdate').hide();
+        $('#btnAdd').show();
+        // $('#Name').css('border-color', 'lightgrey');
+        // $('#Salary').css('border-color', 'lightgrey');
+        // $('#Department').css('border-color', 'lightgrey');
+        }
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

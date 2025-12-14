@@ -1,0 +1,107 @@
+﻿@model IEnumerable<Batch33WebApplicatin.Models.EmployeeMaster>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<br/><br/>
+
+<div class="card card-success">
+    <div class="card-header">
+        <h3 class="card-title">List Employee</h3>
+
+        <div class="card-tools">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body">
+
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Create New</a>
+        </p>
+
+        <div class="table-responsive">
+            <table id="jqtblEmployee" class="table table-bordered table-hover" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Birth Date</th>
+                        <th>Salary</th>
+                        <th>Status</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <style>
+        /* prevent wrapping so horizontal scrollbar appears instead */
+        #jqtblEmployee th,
+        #jqtblEmployee td {
+            white-space: nowrap;
+        }
+
+        /* ensure datatable wrapper uses full width */
+        .dataTables_wrapper {
+            width: 100%;
+        }
+    </style>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            debugger;
+            $('#jqtblEmployee').DataTable({
+                "ajax": {
+                    "url": "/EmployeeMasterADO/GetAllEmployees",
+                    "type": "GET",
+                    "datatype": "json"
+                },
+                "columns": [
+                    { "data": "FirstName" },
+                    { "data": "LastName" },
+                    { "data": "EmailId" },
+                    { "data": "BirthDate" },
+                    { "data": "EmpSalary" },
+                    { "data": "EmpStatus" },
+                    { "data": "Department" },
+                    { "data": "Designation" },
+                    {
+                        "data": "EmployeeId",
+                        "render": function (data, type, row) {
+                            return `
+                                <a href="/EmployeeMasterADO/Edit/${data}" class="btn btn-primary btn-sm">Edit</a>
+                                <a href="/EmployeeMasterADO/Details/${data}" class="btn btn-info btn-sm">Details</a>
+                                <a href="/EmployeeMasterADO/Delete/${data}" class="btn btn-danger btn-sm">Delete</a>
+                            `;
+                        },
+                        "paging": true,
+                        "lengthChange": false,
+                        "searching": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": false,  // turn off responsive column collapsing
+                        "scrollX": true       // enable horizontal scrolling
+                    }
+                ]
+            });
+        });
+
+    </script>
+}

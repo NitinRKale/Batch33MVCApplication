@@ -1,0 +1,346 @@
+﻿@model IEnumerable<Batch33WebApplicatin.Models.EmployeeMaster>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Employees</h2>
+        <button class="btn btn-primary" id="btnAdd">Add Employee</button>
+    </div>
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>First</th>
+                <th>Last</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Grade</th>
+                <th>Salary</th>
+                <th>Birth</th>
+                <th>Hire</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="employeeTable">
+            @foreach (var e in Model)
+            {
+                <tr id="row_@e.EmployeeId">
+                    <td>@e.EmployeeId</td>
+                    <td>@e.FirstName</td>
+                    <td>@e.LastName</td>
+                    <td>@e.EmailId</td>
+                    <td>@e.EmpCity</td>
+                    <td>@(e.EmpStatus ? "Active" : "Inactive")</td>
+                    <td>@(e.Department?.DepartmentName ?? "-")</td>
+                    <td>@(e.Designation?.DesignationName ?? "-")</td>
+                    <td>@e.EmpGrade</td>
+                    <td>@e.EmpSalary</td>
+                    <td>@(e.BirthDate?.ToString("dd-MM-yyyy"))</td>
+                    <td>@(e.HireDate?.ToString("dd-MM-yyyy"))</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="openEdit(@e.EmployeeId)">Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteEmployee(@e.EmployeeId)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="employeeForm">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Add Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" name="EmployeeId" id="EmployeeId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input class="form-control" name="FirstName" id="FirstName" required maxlength="20" />
+                            <div class="invalid-feedback" data-valmsg-for="FirstName"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input class="form-control" name="LastName" id="LastName" required maxlength="20" />
+                            <div class="invalid-feedback" data-valmsg-for="LastName"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" name="EmailId" id="EmailId" required maxlength="250" />
+                            <div class="invalid-feedback" data-valmsg-for="EmailId"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Residential Address</label>
+                            <input class="form-control" name="EmpAddress" id="EmpAddress" required maxlength="250" />
+                            <div class="invalid-feedback" data-valmsg-for="EmpAddress"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            <input class="form-control" name="EmpCity" id="EmpCity" required maxlength="50" />
+                            <div class="invalid-feedback" data-valmsg-for="EmpCity"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" name="EmpStatus" id="EmpStatus">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Qualification</label>
+                            <input class="form-control" name="EmpQualification" id="EmpQualification" required maxlength="100" />
+                            <div class="invalid-feedback" data-valmsg-for="EmpQualification"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Birth Date</label>
+                            <input type="date" class="form-control" name="BirthDate" id="BirthDate" />
+                            <div class="invalid-feedback" data-valmsg-for="BirthDate"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Hire Date</label>
+                            <input type="date" class="form-control" name="HireDate" id="HireDate" />
+                            <div class="invalid-feedback" data-valmsg-for="HireDate"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Grade</label>
+                            <input class="form-control" name="EmpGrade" id="EmpGrade" required />
+                            <div class="invalid-feedback" data-valmsg-for="EmpGrade"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Salary</label>
+                            <input type="number" step="0.01" class="form-control" name="EmpSalary" id="EmpSalary" required />
+                            <div class="invalid-feedback" data-valmsg-for="EmpSalary"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Department</label>
+                            <select class="form-select" name="DepartmentId" id="DepartmentId" required></select>
+                            <div class="invalid-feedback" data-valmsg-for="DepartmentId"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Designation</label>
+                            <select class="form-select" name="DesignationId" id="DesignationId" required></select>
+                            <div class="invalid-feedback" data-valmsg-for="DesignationId"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success" id="btnSave">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        const employeeModal = new bootstrap.Modal(document.getElementById('employeeModal'));
+
+        $(document).ready(function () {
+          $('#btnAdd').on('click', openCreate);
+          loadLookups();
+        });
+
+        function loadLookups(selectedDeptId = null, selectedDesgId = null) {
+          $.get('/Employee/GetLookups', function (data) {
+            const dept = $('#DepartmentId');
+            const desg = $('#DesignationId');
+            dept.empty().append('<option value="">-- Select Department --</option>');
+            desg.empty().append('<option value="">-- Select Designation --</option>');
+
+            data.departments.forEach(d => dept.append(`<option value="${d.departmentId}">${d.departmentName}</option>`));
+            data.designations.forEach(d => desg.append(`<option value="${d.designationId}">${d.designationName}</option>`));
+
+            if (selectedDeptId) dept.val(selectedDeptId);
+            if (selectedDesgId) desg.val(selectedDesgId);
+          });
+        }
+
+        function resetForm() {
+          $('#employeeForm')[0].reset();
+          $('#EmployeeId').val('');
+          clearValidation();
+        }
+
+        function clearValidation() {
+          $('#employeeForm .is-invalid').removeClass('is-invalid');
+          $('#employeeForm .invalid-feedback').text('');
+        }
+
+        function openCreate() {
+          resetForm();
+          $('#modalTitle').text('Add Employee');
+          loadLookups();
+          employeeModal.show();
+        }
+
+        function openEdit(id) {
+          resetForm();
+          $('#modalTitle').text('Edit Employee');
+          $.get(`/Employee/GetEmployee/${id}`, function (e) {
+            // Fill fields
+            $('#EmployeeId').val(e.employeeId);
+            $('#FirstName').val(e.firstName);
+            $('#LastName').val(e.lastName);
+            $('#EmailId').val(e.emailId);
+            $('#EmpAddress').val(e.empAddress);
+            $('#EmpCity').val(e.empCity);
+            $('#EmpStatus').val(e.empStatus ? 'true' : 'false');
+            $('#EmpQualification').val(e.empQualification);
+            // Dates to yyyy-MM-dd for inputs
+            $('#BirthDate').val(e.birthDate ? formatDateForInput(e.birthDate) : '');
+            $('#HireDate').val(e.hireDate ? formatDateForInput(e.hireDate) : '');
+            $('#EmpGrade').val(e.empGrade);
+            $('#EmpSalary').val(e.empSalary);
+
+            loadLookups(e.departmentId, e.designationId);
+            employeeModal.show();
+          });
+        }
+
+        function formatDateForInput(dateStr) {
+          // Handles ISO or /Date(x)/ if any; expect ISO from ASP.NET Core
+          const d = new Date(dateStr);
+          const month = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${d.getFullYear()}-${month}-${day}`;
+        }
+
+        $('#employeeForm').on('submit', function (e) {
+          e.preventDefault();
+          clearValidation();
+
+          const id = $('#EmployeeId').val();
+          const url = id ? '/Employee/Edit' : '/Employee/Create';
+
+          const formData = $(this).serialize();
+          const token = $('input[name="__RequestVerificationToken"]').val();
+
+          $.ajax({
+            url: url,
+            method: 'POST',
+            data: formData,
+            headers: { 'RequestVerificationToken': token },
+            success: function (res) {
+              if (res.success) {
+                upsertRow(res.employee);
+                employeeModal.hide();
+              } else {
+                if (res.errors) showValidationErrors(res.errors);
+                else alert(res.message || 'Failed to save.');
+              }
+            },
+            error: function () {
+              alert('Server error. Please try again.');
+            }
+          });
+        });
+
+        function showValidationErrors(errors) {
+          // errors: { FieldName: ["msg1","msg2"], ... }
+          for (const field in errors) {
+            const messages = errors[field];
+            const $input = $(`[name="${field}"]`);
+            const $msg = $(`.invalid-feedback[data-valmsg-for="${field}"]`);
+            $input.addClass('is-invalid');
+            $msg.text(messages.join(', '));
+          }
+        }
+
+        function upsertRow(e) {
+          const rowId = `#row_${e.employeeId}`;
+          const deptName = e.department ? e.department.departmentName : $('#DepartmentId option:selected').text();
+          const desgName = e.designation ? e.designation.designationName : $('#DesignationId option:selected').text();
+
+          const birth = e.birthDate ? formatDateForInput(e.birthDate).split('-').reverse().join('-') : '';
+          const hire = e.hireDate ? formatDateForInput(e.hireDate).split('-').reverse().join('-') : '';
+
+          const html = `
+            <tr id="row_${e.employeeId}">
+              <td>${e.employeeId}</td>
+              <td>${escapeHtml(e.firstName)}</td>
+              <td>${escapeHtml(e.lastName)}</td>
+              <td>${escapeHtml(e.emailId)}</td>
+              <td>${escapeHtml(e.empCity)}</td>
+              <td>${e.empStatus ? 'Active' : 'Inactive'}</td>
+              <td>${escapeHtml(deptName ?? '-')}</td>
+              <td>${escapeHtml(desgName ?? '-')}</td>
+              <td>${escapeHtml(e.empGrade ?? '')}</td>
+              <td>${e.empSalary}</td>
+              <td>${birth}</td>
+              <td>${hire}</td>
+              <td>
+                <button class="btn btn-sm btn-warning" onclick="openEdit(${e.employeeId})">Edit</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteEmployee(${e.employeeId})">Delete</button>
+              </td>
+            </tr>`;
+
+          if ($(rowId).length) {
+            $(rowId).replaceWith(html);
+          } else {
+            $('#employeeTable').prepend(html);
+          }
+        }
+
+        function deleteEmployee(id) {
+          if (!confirm('Delete this employee?')) return;
+
+          const token = $('input[name="__RequestVerificationToken"]').val();
+
+          $.ajax({
+            url: `/Employee/Delete/${id}`,
+            method: 'POST',
+            headers: { 'RequestVerificationToken': token },
+            success: function (res) {
+              if (res.success) {
+                $(`#row_${id}`).remove();
+              } else {
+                alert(res.message || 'Delete failed.');
+              }
+            },
+            error: function () {
+              alert('Server error. Please try again.');
+            }
+          });
+        }
+
+        function escapeHtml(text) {
+          if (text === null || text === undefined) return '';
+          return text.toString()
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+        }
+    </script>
+
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

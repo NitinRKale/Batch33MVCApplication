@@ -1,0 +1,130 @@
+﻿@model Batch33WebApplicatin.Models.EmployeeMaster
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<br />
+<br />
+
+<div class="card card-success">
+    <div class="card-header">
+        <h3 class="card-title">Add Employee</h3>
+
+        <div class="card-tools">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body">
+        <form id="EmployeeUpdateForm">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="hidden" asp-for="EmployeeId" />
+                    <div class="form-group">
+                        <label asp-for="FirstName" class="control-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="LastName" class="control-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EmailId" class="control-label"></label>
+                        <input asp-for="EmailId" class="form-control" />
+                        <span asp-validation-for="EmailId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EmpAddress" class="control-label"></label>
+                        <input asp-for="EmpAddress" class="form-control" />
+                        <span asp-validation-for="EmpAddress" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EmpCity" class="control-label"></label>
+                        <input asp-for="EmpCity" class="form-control" />
+                        <span asp-validation-for="EmpCity" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EmpQualification" class="control-label"></label>
+                        <input asp-for="EmpQualification" class="form-control" />
+                        <span asp-validation-for="EmpQualification" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="BirthDate" class="control-label"></label>
+
+                        <div class="input-group date" id="EmpBirthDate" data-target-input="nearest">
+                            <input asp-for="BirthDate" type="text"
+                                   class="form-control datetimepicker-input"
+                                   data-target="#EmpBirthDate" />
+                            <div class="input-group-append" data-target="#EmpBirthDate" data-toggle="datetimepicker">
+                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                        <span asp-validation-for="BirthDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EmpGrade" class="control-label"></label>
+                        <input asp-for="EmpGrade" class="form-control" />
+                        <span asp-validation-for="EmpGrade" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EmpSalary" class="control-label"></label>
+                        <input asp-for="EmpSalary" class="form-control" />
+                        <span asp-validation-for="EmpSalary" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="DepartmentId" class="control-label"></label>
+                        <select asp-for="DepartmentId" class="form-control">
+                            <option value="">--Select Department---</option>
+                            @foreach (var item in ViewBag.Departments)
+                            {
+                                <option value="@item.DepartmentId">@item.DepartmentName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="DesignationId" class="control-label"></label>
+                        <select asp-for="DesignationId" class="form-control">
+                            <option value="">--Select Designation---</option>
+                            @foreach (var item in ViewBag.Designations)
+                            {
+                                <option value="@item.DesignationId">@item.DesignationName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="DesignationId" class="text-danger"></span>
+                    </div>
+
+                </div>
+                <div class="col-md-6">
+                    <div>
+                        <div class="form-group">
+                            <input type="submit" id="btnUpdate" value="Edit" class="btn btn-primary" />
+                            <a asp-action="Index" asp-controller="EmployeeMasterADO" class="btn btn-info"> Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- /.row -->
+    </div>
+</div>
+
+@section Scripts {
+
+    <script src="~/js/EmployeeMasterController.js"></script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
